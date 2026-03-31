@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Social Media Platform</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <h1>📱 Social Media Platform</h1>
+      <nav class="nav">
+        <a href="/">Home</a>
+        <a href="/create-post">New Post</a>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <h2>Recent Posts</h2>
+
+      <% if (posts.length > 0) { %>
+        <div class="posts-container">
+          <% posts.forEach(post => { %>
+            <div class="post">
+              <div class="post-header">
+                <h3><%= post.title %></h3>
+                <small>by <strong><%= post.author %></strong> on <%= new Date(post.createdAt).toLocaleDateString() %></small>
+              </div>
+              
+              <% if (post.image) { %>
+                <img src="<%= post.image %>" alt="Post image" class="post-image">
+              <% } %>
+
+              <div class="post-content">
+                <p><%= post.content %></p>
+              </div>
+
+              <div class="post-footer">
+                <span class="likes">👍 <%= post.likes %> Likes</span>
+                <span class="comments">💬 <%= post.comments.length %> Comments</span>
+              </div>
+
+              <div class="post-actions">
+                <button class="btn btn-small">View</button>
+                <button class="btn btn-small btn-success">Like</button>
+                <button class="btn btn-small btn-info">Comment</button>
+              </div>
+            </div>
+          <% }); %>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination">
+          <% if (hasPrevPage) { %>
+            <a href="/?page=<%= currentPage - 1 %>" class="btn btn-small">← Previous</a>
+          <% } %>
+          
+          <span class="pagination-info">Page <%= currentPage %> of <%= totalPages %></span>
+          
+          <% if (hasNextPage) { %>
+            <a href="/?page=<%= currentPage + 1 %>" class="btn btn-small">Next →</a>
+          <% } %>
+        </div>
+      <% } else { %>
+        <div class="no-posts">
+          <p>No posts yet. Be the first to create one! ✨</p>
+          <a href="/create-post" class="btn">Create Post</a>
+        </div>
+      <% } %>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>&copy; 2024 Social Media Platform. All rights reserved.</p>
+    </footer>
+  </div>
+</body>
+</html>
